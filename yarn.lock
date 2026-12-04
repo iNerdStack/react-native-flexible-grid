@@ -10643,8 +10643,8 @@ __metadata:
     test-renderer: ^1.0.0
     typescript: ~6.0.3
   peerDependencies:
-    react: "*"
-    react-native: "*"
+    react: ">=17.0.0"
+    react-native: ">=0.64.0"
   languageName: unknown
   linkType: soft
 
