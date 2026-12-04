@@ -61,7 +61,7 @@
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^29.5.5",
     "@types/react": "^19.3.3",
-    "del-cli": "^5.1.0",
+    "del-cli": "^8.0.1",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
@@ -110,5 +110,10 @@
   },
   "directories": {
     "example": "example"
+  },
+  "packageManager": "yarn@4.19.0",
+  "resolutions": {
+    "react-native-builder-bob/glob": "^15.0.0",
+    "@expo/fingerprint/minimatch": "^11.0.8"
   }
 }

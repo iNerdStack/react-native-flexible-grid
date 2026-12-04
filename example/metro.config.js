@@ -1,5 +1,6 @@
 const path = require('path');
 const { getDefaultConfig } = require('expo/metro-config');
+const pak = require('../package.json');
 
 const projectRoot = __dirname;
 const libraryRoot = path.resolve(projectRoot, '..');
@@ -16,5 +17,10 @@ config.resolver.nodeModulesPaths = [
   path.resolve(libraryRoot, 'node_modules'),
 ];
 config.resolver.disableHierarchicalLookup = true;
+
+// Point the package name at the library source, so edits show up live
+config.resolver.extraNodeModules = {
+  [pak.name]: path.resolve(libraryRoot, pak.source),
+};
 
 module.exports = config;
