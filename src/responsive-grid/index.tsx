@@ -85,7 +85,7 @@ export const ResponsiveGrid: React.FC<ResponsiveGridProps> = ({
   const extractPadding = (styleObj: StyleProp<ViewStyle>) => {
     if (!styleObj) return { horizontal: 0, vertical: 0 };
 
-    const flatStyle = StyleSheet.flatten(styleObj);
+    const flatStyle = StyleSheet.flatten(styleObj) ?? {};
     let horizontal = 0;
     let vertical = 0;
 
