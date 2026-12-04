@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+### Fixed
+
+- **ResponsiveGrid with a `HeaderComponent`:** the virtualization window was shifted by the header's height. With a small `virtualizedBufferFactor` and a tall header, rows just below the header could fail to render. The default factor of 5 hid this in most apps.
+- **`onEndReached` with a header or footer:** it used to fire early, by the header and footer height. It now fires when you near the end of the whole scroll content, the same way `FlatList` does.
+
+### Maintenance
+
+- Patched vulnerable development dependencies and moved to Yarn 4. None of these were ever part of the published package, which has no runtime dependencies.
+
 ## 0.3.0
 
 ### Fixed
