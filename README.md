@@ -46,6 +46,8 @@
 
 ## 📦 Installation
 
+Requires React 17 or newer and React Native 0.64 or newer.
+
 ```sh
 npm install react-native-flexible-grid
 ```

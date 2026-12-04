@@ -83,3 +83,7 @@ lib/
 *.tar.gz
 *.tgz
 *.zip
+
+# test coverage and example web export
+coverage/
+example/dist/
