@@ -72,9 +72,10 @@ export const ResponsiveGrid: React.FC<ResponsiveGridProps> = ({
     // Buffer to add outside visible range
     const buffer = containerSize.height * virtualizedBufferFactor;
 
-    // Define the range of items that are visible based on scroll position
-    const visibleStart = Math.max(0, scrollYPosition.current - buffer);
-    const visibleEnd = scrollYPosition.current + containerSize.height + buffer;
+    // Item positions are relative to the grid, which starts below the header
+    const gridScrollY = scrollYPosition.current - headerComponentHeight;
+    const visibleStart = Math.max(0, gridScrollY - buffer);
+    const visibleEnd = gridScrollY + containerSize.height + buffer;
 
     const vItems = gridItems.filter((item: TileItem) => {
       const itemBottom = item.top + item.height;
@@ -97,8 +98,8 @@ export const ResponsiveGrid: React.FC<ResponsiveGridProps> = ({
       const currentScrollY = event.nativeEvent.contentOffset.y;
       scrollYPosition.current = currentScrollY;
 
-      // Calculate the position to check against the threshold
-      const contentHeight = gridViewHeight;
+      // The scroll offset covers the header and footer too, not just the grid
+      const contentHeight = sumScrollViewHeight;
       const scrollViewHeight = containerSize.height;
       const threshold = onEndReachedThreshold * scrollViewHeight;
 
@@ -139,7 +140,7 @@ export const ResponsiveGrid: React.FC<ResponsiveGridProps> = ({
 
     // Reset onEndReachedCalled to false when data changes, allowing onEndReached to be called again
     onEndReachedCalled.current = false;
-  }, [gridItems, containerSize, virtualization]);
+  }, [gridItems, containerSize, virtualization, headerComponentHeight]);
 
   const getItemPositionStyle = (item: TileItem) => {
     const baseStyle = {
